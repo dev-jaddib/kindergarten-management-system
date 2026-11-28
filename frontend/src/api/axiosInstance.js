@@ -1,7 +1,12 @@
 import axios from 'axios';
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:4000/api/v1';
+const configuredApiUrl =
+  import.meta.env.VITE_API_URL || 'https://kindergarten-management-system-1.onrender.com';
+const apiRoot = configuredApiUrl
+  .replace(/\/+$/, '')
+  .replace(/\/+api(?:\/v1)?$/i, '');
+
+export const API_BASE_URL = `${apiRoot}/api/v1`;
 
 const axiosInstance = axios.create({
   baseURL: API_BASE_URL,
@@ -44,7 +49,7 @@ export function extractErrorMessage(error, fallback = 'حدث خطأ غير مت
     return error.response.data.message;
   }
   if (error?.message === 'Network Error') {
-    return 'تعذر الاتصال بالخادم. تأكد من تشغيل السيرفر على المنفذ 4000.';
+    return 'تعذر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.';
   }
   return error?.message || fallback;
 }
