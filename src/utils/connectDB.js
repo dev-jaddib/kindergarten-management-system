@@ -6,7 +6,7 @@ async function connectDB(app) {
     console.log("Connected To DB Successfully");
 
     if (app) {
-      const PORT = process.env.PORT;
+      const PORT = process.env.PORT || 4000;
       app.listen(PORT, () => {
         console.log(`Server is Running on: http://localhost:${PORT}`);
       });
@@ -15,7 +15,5 @@ async function connectDB(app) {
     throw new Error(`Database connection failed: ${error.message}`);
   }
 }
-
-module.exports = connectDB;
 
 module.exports = connectDB;

@@ -1,6 +1,6 @@
 require("dotenv").config();
 const express = require("express");
-const connectDB = require("./utils/connectDb");
+const connectDB = require("./utils/connectDB");
 const app = express();
 
 //middlewares
